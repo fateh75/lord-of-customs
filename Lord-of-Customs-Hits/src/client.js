@@ -73,7 +73,7 @@ export async function api(op, data = {}, signal) {
   return j;
 }
 export async function upload(file,signal) {
-  if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) throw Error('Choose a JPG, PNG or WebP up to 8 MB.');
+  if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 1024 * 1024) throw Error('Choose a JPG, PNG or WebP up to 1 MB.');
   let decoded = await createImageBitmap(file);
   decoded.close();
   if (demo) {

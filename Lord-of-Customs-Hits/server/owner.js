@@ -1,0 +1,1 @@
+export const ownerHash = "32a27f23841547e5b3bbcfe006e9926458fa21b571b18f6bbc9d33d7157e0ae0";

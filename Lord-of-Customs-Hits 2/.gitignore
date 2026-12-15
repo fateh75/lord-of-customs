@@ -1,9 +1,0 @@
-/node_modules/
-/dist/
-/.sites-runtime/
-/data/
-/.env*
-/.wrangler/
-*.log
-.DS_Store
-/preview/

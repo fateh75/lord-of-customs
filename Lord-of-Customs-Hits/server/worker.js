@@ -54,7 +54,7 @@ export default {
       },
       async put(id,data,mime) {
         if(data.byteLength>1048576) throw Error('Image exceeds 1 MB.');
-        await db.prepare('INSERT INTO shop_images(id,mime,payload) VALUES (?,?,?)').bind(id,mime,data).run();
+        await db.prepare('INSERT INTO shop_images(id,mime,payload) VALUES (?,?,?)').bind(id,mime,Array.from(new Uint8Array(data))).run();
       },
       async get(id) {
         const f=await db.prepare('SELECT mime,payload FROM shop_images WHERE id=?').bind(id).first();

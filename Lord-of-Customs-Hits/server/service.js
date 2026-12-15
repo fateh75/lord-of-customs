@@ -94,12 +94,22 @@ export async function serve(req, io) {
     if (b.op === 'music') return json(await music(b.term));
     if (b.op === 'cover') {
       ensure(asset.test(b.url), 'Invalid cover.');
-      let r = await fetch(b.url, {
-        redirect: 'error',
-        signal: AbortSignal.timeout(7000)
-      });
-      ensure(r.ok && +r.headers.get('content-length') <= 1048576, 'Cover unavailable.');
-      return await storeFile(io, await r.arrayBuffer());
+      const urls=[...new Set([b.url,b.url.replace(/\d+x\d+bb(?=\.|$)/,'600x600bb')])];
+      let data;
+      for(const url of urls) {
+        try {
+          const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(7000)});
+          if(!r.ok || Number(r.headers.get('content-length'))>1048576) { await r.body?.cancel(); continue; }
+          const reader=r.body?.getReader(); if(!reader) continue;
+          let chunks=[],size=0;
+          while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>1048576){await reader.cancel();break;}chunks.push(value);}
+          if(size>1048576)continue;
+          const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
+          if(mime(bytes)){data=bytes.buffer;break;}
+        }catch{}
+      }
+      ensure(data,'Could not download the official cover within 1 MB. Choose another cover or upload an image.');
+      return await storeFile(io,data);
     }
     if (b.op === 'login') {
       ensure(io.login, 'Use ChatGPT sign-in.');

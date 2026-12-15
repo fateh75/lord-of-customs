@@ -136,10 +136,18 @@ function Album({product,products,s,notify,add,initial,edit,active}){
        if(demo){
           try{key=await upload(await (await fetch(front,{signal:AbortSignal.timeout(8000)})).blob())}
           catch{key=match?.large?match.image:front}
-       }else key=(await api('cover',{url:front})).url;
+       }else {
+          try { key=(await api('cover',{url:front})).url; }
+          catch (err) {
+            const fallback=[match?.image,equivalent?.image].find(v=>typeof v==='string' && /^(?:print(?:[1-9]|1[0-9])|h[a-f0-9]{4}|n[0-9]{1,2}|ghostface|snitches|lastride|moosetape)\.webp$/.test(v));
+            if(!fallback) throw err;
+            key=fallback;
+            notify('Using the saved catalogue cover.');
+          }
+        }
      }
      add([{...design,uid:initial.uid||uid(),front:key}])
-   }catch{notify('Could not save that cover. Upload your own image or try again.')}
+   }catch(err){notify(err?.message || 'Could not save that cover. Upload your own image or try again.')}
    finally{save(false)}
  }
  const artistOptions=[...new Set([...artists,...library.map(x=>x.artist),...(s.artists||'').split(',').map(x=>x.trim())])].filter(Boolean);
@@ -186,7 +194,7 @@ function Album({product,products,s,notify,add,initial,edit,active}){
    {!!linkRows.length&&cards(linkRows)}</div>
    <div><b className="fieldtitle">04. Upload your own image <small>(optional)</small></b>
     <div className="dropimage"><Upload notify={notify} label={custom?'Replace image':'Choose image'} onChange={v=>{cover(v);turn(false);move({zoom:100,x:50,y:50})}}/>
-    {custom?<button type="button" className="under" onClick={()=>{cover('');select(null);move({zoom:100,x:50,y:50})}}>Use auto cover</button>:<small>JPG, PNG or WebP · up to 8 MB</small>}</div>
+    {custom?<button type="button" className="under" onClick={()=>{cover('');select(null);move({zoom:100,x:50,y:50})}}>Use auto cover</button>:<small>JPG, PNG or WebP · up to 1 MB</small>}</div>
     <details className="artpicker"><summary>Studio artwork &amp; crop</summary>
      <div className="choices">{[...new Set(products.map(x=>x.image))].map(img=><button key={img} type="button" onClick={()=>{cover(img);turn(false)}}><img src={art(img)} alt={products.find(x=>x.image===img).name}/></button>)}</div>
      {['zoom','x','y'].map((k,i)=><label key={k}>{['Zoom','Horizontal','Vertical'][i]}<input type="range" min={i?0:100} max={i?100:200} value={pos[k]} onChange={e=>move({...pos,[k]:+e.target.value})}/></label>)}

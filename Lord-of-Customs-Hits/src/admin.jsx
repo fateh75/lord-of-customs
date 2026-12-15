@@ -291,7 +291,7 @@ export default function Admin({
   let remove = (key, rows) => {
     if (confirm('Remove ' + rows.length + ' record(s)? This cannot be undone.')) mutate('remove', key, rows);
   };
-  if (failure) return <div className="empty"><Lock /><h2>Store management</h2><p>{failure}</p>{!demo && <>{location.hostname !== '127.0.0.1' ? <a className="btn" target="_top" href="/signin-with-chatgpt?return_to=%2F%23admin">Sign in with ChatGPT</a> : <form className="row" onSubmit={async e => {
+  if (failure) return <div className="empty"><Lock /><h2>Store management</h2><p>{failure}</p>{!demo && <><form className="row" onSubmit={async e => {
         e.preventDefault();
         try {
           await api('login', {
@@ -301,7 +301,7 @@ export default function Admin({
         } catch (e) {
           notify(e.message);
         }
-      }}><input type="password" name="key" placeholder="Local server key" /><button className="btn">Unlock</button></form>}</>}<button onClick={leave}>Back to store</button></div>;
+      }}><input type="password" name="key" placeholder="Admin password" /><button className="btn">Unlock</button></form></>}<button onClick={leave}>Back to store</button></div>;
   if (!db) return <div className="empty">Loading workspace…</div>;
   let owner = db.role === 'Owner',
     groups = {
@@ -377,7 +377,7 @@ export default function Admin({
     }
   }
   return <div className="admin"><aside className={drawer ? 'open' : ''}><div className="between"><Brand onClick={leave} /><span className="mobile"><Icon label="Close" onClick={() => menu(false)}><X /></Icon></span></div>{Object.entries(groups).map(([g, links]) => <div key={g}><small>{g}</small>{links.map(([a, l, I]) => <button key={a} className={a === k ? 'current' : ''} onClick={() => go(a)}><I />{l}{a === 'orders' && <b>{db.orders.filter(o => o.status === 'New').length}</b>}</button>)}</div>)}</aside>
-<div className="workspace"><div className="between atop"><div className="row"><span className="mobile"><Icon label="Open navigation" onClick={() => menu(true)}><Menu /></Icon></span><strong>{demo ? 'Local preview' : db.role} / Admin</strong></div><div className="row"><Icon label="Find tools" onClick={() => find(true)}><Search /></Icon><Icon label="Refresh" onClick={load}><RefreshCw /></Icon><button className="btn outline" onClick={leave}><Store /> Storefront</button></div></div>
+<div className="workspace"><div className="between atop"><div className="row"><span className="mobile"><Icon label="Open navigation" onClick={() => menu(true)}><Menu /></Icon></span><strong>{demo ? 'Local preview' : db.role} / Admin</strong></div><div className="row"><Icon label="Find tools" onClick={() => find(true)}><Search /></Icon><Icon label="Refresh" onClick={load}><RefreshCw /></Icon>{!demo && <button className="btn outline" onClick={async()=>{await fetch("/logout",{method:"POST"});set(null);load();}}>Sign out</button>}<button className="btn outline" onClick={leave}><Store /> Storefront</button></div></div>
 <div className="desk stack"><div className="between"><h1>{name}</h1>{m && !['orders', 'log'].includes(k) && <button className="btn blue" onClick={() => create(k)}><Plus />Add {m.one}</button>}</div>
 {screen === 'home' && <>
 {demo && <div className="callout">This preview saves changes on this device. Test orders stay here.</div>}

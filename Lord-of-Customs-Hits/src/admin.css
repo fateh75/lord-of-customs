@@ -1,0 +1,192 @@
+.admin {
+  min-height: 100vh;
+  background: #f6f7fa;
+  color: #161824;
+.admin aside {
+  background: #10121b;
+  color: white;
+  width: 235px;
+  padding: 26px 16px;
+  position: fixed;
+  bottom: 0;
+  z-index: 9;
+.admin aside .brand span {
+  font-size: 23px;
+.admin aside .brand {
+  margin: 0 5px 12px;
+.admin aside small {
+  display: block;
+  font-size: .76rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #a2a9c4;
+  margin: 23px 11px 7px;
+.admin aside>div>button:not(.brand) {
+  padding: 10px 12px;
+  color: #e3e5ee;
+  border-radius: 8px;
+  font-size: .94rem;
+.admin aside>div>button:not(.brand) svg {
+  width: 18px;
+  height: 18px;
+.admin aside .current,.admin aside button:hover {
+  background: #2c3244;
+.admin aside b {
+  color: #ffe340;
+.workspace {
+  margin-left: 235px;
+  min-width: 0;
+  flex: 1;
+.atop {
+  height: 75px;
+  padding: 0 4%;
+  border-bottom: 1px solid var(--line);
+.desk {
+  padding: 36px 4%;
+  max-width: 1550px;
+  margin: auto;
+  gap: 24px;
+.desk h1 {
+  line-height: 1.15;
+.paper,.metrics button,.scroll {
+  border: 1px solid #e1e4eb;
+  border-radius: 14px;
+.paper,.metrics button {
+  padding: 22px;
+.metrics button {
+  align-items: flex-start;
+  flex-direction: column;
+.metrics strong {
+  font-size: 2rem;
+.metrics {
+  gap: 14px;
+.admin .toolbar {
+  margin: 0;
+  align-items: flex-end;
+.toolbar label {
+  gap: 10px;
+  align-items: center;
+.scroll {
+  max-height: 68vh;
+table {
+  font-size: .9rem;
+  white-space: nowrap;
+  border-collapse: collapse;
+th,td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #eee;
+  max-width: 255px;
+  text-overflow: ellipsis;
+th {
+  background: #fafbfc;
+  position: sticky;
+  z-index: 1;
+  color: #515869;
+th button {
+tbody tr:hover {
+  background: #f6f8fe;
+  cursor: pointer;
+.thumb {
+  display: inline-block;
+  width: 40px;
+  height: 48px;
+  border-radius: 5px;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 10px;
+.pill {
+  background: #eceff5;
+  border-radius: 18px;
+  padding: 5px 9px;
+.pill.true,.pill.Paid,.pill.Delivered,.pill.Ready,.pill.Published {
+  background: #dff6e7;
+  color: #106236;
+.pill.New,.pill.Review,.pill.Printing {
+  color: #2442be;
+  background: #e7ecff;
+.pill.Urgent,.pill.Rejected,.pill.Cancelled {
+  background: #ffe2e5;
+  color: #962030;
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 12px;
+.full {
+  grid-column: 1/-1;
+.admin .panel {
+.admin .panel a {
+.smallpic {
+  width: 77px;
+  flex-shrink: 0;
+.admin .paper small,.admin td {
+.admin .formgrid .check {
+  padding: 10px 0;
+.admin .toolbar select {
+  max-width: 240px;
+.admin .panel .tabs a {
+  padding: 5px;
+.admin .panel .line {
+  align-items: stretch;
+.admin .empty {
+  padding: 44px 20px;
+.admin .mobile {
+  display: none;
+@media(max-width:1050px) {
+    grid-template-columns: 1fr 1fr;
+  .admin .mobile {
+  .admin aside {
+    display: none;
+  .admin aside.open {
+    width: 280px;
+    box-shadow: 0 0 0 200vw #0e102675;
+  .workspace {
+    margin: 0;
+@media(max-width:650px) {
+  .admin .duo {
+    grid-template-columns: 1fr;
+  .atop {
+    height: 62px;
+    font-size: .84rem;
+  .atop .btn {
+    min-height: 35px;
+  .atop .row {
+    gap: 4px;
+  .desk {
+    padding: 24px 4%;
+    gap: 16px;
+  .desk h1 {
+    font-size: 1.6rem;
+  .metrics button,.paper {
+    padding: 14px;
+    gap: 10px;
+  .metrics strong {
+    font-size: 1.5rem;
+  .desk .toolbar input,.desk .toolbar label,.desk .toolbar select {
+    max-width: 100%;
+    width: 100%;
+  .formgrid {
+    gap: 12px;
+  .admin .paneltop h2 {
+    font-size: 1.55rem;
+@media print {
+  .admin aside,.workspace,.noPrint,.paneltop,.toast {
+    display: none!important;
+  .admin,.veil,.veil .panel,body {
+    display: block!important;
+    width: 100%!important;
+    position: static!important;
+    overflow: visible!important;
+    height: auto!important;
+    max-height: none!important;
+    background: white!important;
+    padding: 0;
+    backdrop-filter: none;
+  .line {
+    break-inside: avoid;
+.findtools {
+  color: #666b7d;
+  border: 1px solid #dadce3;
+  border-radius: 12px;
+  padding: 16px;
+.findtools b {
+  color: #244bea;

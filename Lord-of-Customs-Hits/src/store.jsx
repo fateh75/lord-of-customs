@@ -302,7 +302,7 @@ export function App() {
           }}><b>New designs & offers</b><div className="row"><input name="email" type="email" placeholder="Email address" required /><button className="btn yellow">Join</button></div></form>}</div><div className="between fine"><span>© {new Date().getFullYear()} {s.brand}</span><button onClick={() => go('admin')}><LockKeyhole size={14} /> Admin panel</button></div></div></footer>
 {modal && <Layer key={modal} title={modal} close={close} wide={['Customize', 'Search', 'Favourites'].includes(modal)} side={['Your bag', 'Checkout', 'Menu', 'Track order', 'Order received', 'Account'].includes(modal)}>
 {modal === 'Menu' && <div className="stack">{drop}<button onClick={() => design(types[0])}>Customize</button><button onClick={track}>Track order</button>{['Favourites', 'Our story', 'Account', 'Contact'].map(k => <button key={k} onClick={() => M(k)}>{k}</button>)}</div>}
-{modal === 'Account' && <div className="stack"><button className="btn" onClick={track}>My orders</button><button className="btn outline" onClick={() => M('Favourites')}>Favourites ({likes.length})</button><button className="under" onClick={() => go('admin')}>Open admin panel</button>{!demo && location.hostname !== '127.0.0.1' && <a href="/signin-with-chatgpt?return_to=/" target="_top">Sign in with ChatGPT</a>}</div>}
+{modal === 'Account' && <div className="stack"><button className="btn" onClick={track}>My orders</button><button className="btn outline" onClick={() => M('Favourites')}>Favourites ({likes.length})</button><button className="under" onClick={() => go('admin')}>Open admin panel</button></div>}
 {modal === 'Customize' && <Studio initial={start} edit={!!start.uid} {...{
         products,
         notify,

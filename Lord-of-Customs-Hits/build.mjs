@@ -39,4 +39,9 @@ if (fs.existsSync('server/worker.js')) {
     platform: 'browser'
   }));
 }
+const config = JSON.parse(str('wrangler.jsonc'));
+if (config.main !== './server/worker.js' || config.assets?.run_worker_first !== true || !config.d1_databases?.some(x => x.binding === 'DB')) throw Error('Incorrect production Worker configuration');
+if (!str('src/admin.jsx').includes('Admin password') || !str('server/worker.js').includes('env.ADMIN_PASSWORD')) throw Error('Outdated authentication source');
+console.log('Verified production backend, D1 binding and password login.');
+console.log('Source revision:', process.env.WORKERS_CI_COMMIT_SHA || 'not supplied');
 console.log('Built the storefront and offline preview.');

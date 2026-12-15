@@ -68,8 +68,9 @@ export async function api(op, data = {}, signal) {
       op
     })
   });
-  let j = await r.json();
-  if (!r.ok) throw Error(j.error || 'Request failed.');
+  let j;
+  try { j = await r.json(); } catch { throw Error('Store API returned HTTP ' + r.status + ' instead of JSON. Please retry or contact the store.'); }
+  if (!r.ok) throw Error(j.error || 'Request failed (HTTP ' + r.status + ').');
   return j;
 }
 export async function upload(file,signal) {

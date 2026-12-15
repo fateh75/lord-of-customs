@@ -51,7 +51,7 @@ export function mime(data) {
   return '';
 }
 async function storeFile(io, data) {
-  ensure(data.byteLength <= 8388608 && mime(data), 'Invalid image. Use PNG, JPG or WebP up to 8 MB.');
+  ensure(data.byteLength <= 1048576 && mime(data), 'Invalid image. Use PNG, JPG or WebP up to 1 MB.');
   let id = uid() + uid();
   await io.put(id, data, mime(data));
   return json({
@@ -82,7 +82,7 @@ export async function serve(req, io) {
     }
     ensure(req.method === 'POST' && (!req.headers.get('origin') || req.headers.get('origin') === u.origin), 'Request origin mismatch.');
     if (path === '/upload' && req.headers.get('x-loc') === '1') {
-      ensure(+req.headers.get('content-length') <= 8388608, 'File too large.');
+      ensure(+req.headers.get('content-length') <= 1048576, 'File too large.');
       return await storeFile(io, await req.arrayBuffer());
     }
     ensure(path === '/api' && req.headers.get('content-type')?.startsWith('application/json'), 'Invalid request.');
@@ -98,7 +98,7 @@ export async function serve(req, io) {
         redirect: 'error',
         signal: AbortSignal.timeout(7000)
       });
-      ensure(r.ok && +r.headers.get('content-length') <= 8388608, 'Cover unavailable.');
+      ensure(r.ok && +r.headers.get('content-length') <= 1048576, 'Cover unavailable.');
       return await storeFile(io, await r.arrayBuffer());
     }
     if (b.op === 'login') {
